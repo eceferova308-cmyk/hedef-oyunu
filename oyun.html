@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hədəf Oyunu</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; background: #12161f; color: #fff; }
+    #arena { position: relative; width: 340px; height: 340px; margin: 20px auto; background: #1e2636; border-radius: 12px; overflow: hidden; }
+    #target { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: #ff5c5c; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Hədəf Oyunu</h2>
+  <p>Xal: <span id="score">0</span> | Vaxt: <span id="time">15</span>s</p>
+  <button onclick="startGame()">Yenidən başla</button>
+  <div id="arena"><div id="target" onclick="hit()"></div></div>
+
+  <script>
+    let score = 0, timeLeft = 15, timer = null;
+    const arena = document.getElementById("arena");
+    const target = document.getElementById("target");
+
+    function moveTarget() {
+      const maxX = arena.clientWidth - target.clientWidth;
+      const maxY = arena.clientHeight - target.clientHeight;
+      target.style.left = Math.random() * maxX + "px";
+      target.style.top = Math.random() * maxY + "px";
+    }
+
+    function hit() {
+      if (timeLeft <= 0) return;
+      score++;
+      document.getElementById("score").textContent = score;
+      moveTarget();
+    }
+
+    function startGame() {
+      clearInterval(timer);
+      score = 0; timeLeft = 15;
+      document.getElementById("score").textContent = score;
+      document.getElementById("time").textContent = timeLeft;
+      moveTarget();
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").textContent = timeLeft;
+        if (timeLeft <= 0) clearInterval(timer);
+      }, 1000);
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
+
